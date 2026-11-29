@@ -28,7 +28,7 @@ namespace Findora.Controllers
             if(!ModelState.IsValid) 
             {
                 TempData["Error"] = "Please fix the errors and try again.";
-                return RedirectToAction("Details", "Places", new {id = reviewViewModelFromRequest.PlaceId, fragment = "reviews" });
+                return RedirectToAction("Details", "Places", new { id = reviewViewModelFromRequest.PlaceId }, "reviews");
             }
 
             var userId = _userManager.GetUserId(User);
@@ -56,10 +56,7 @@ namespace Findora.Controllers
             if (!ModelState.IsValid)
             {
                 TempData["Error"] = "Please fix the errors and try again.";
-                return RedirectToAction(
-                    "Details",
-                    "Places",
-                    new { id = reviewViewModelFromRequest.PlaceId, fragment = "reviews" });
+                return RedirectToAction("Details", "Places", new { id = reviewViewModelFromRequest.PlaceId }, "reviews");
             }
             var userId = _userManager.GetUserId(User);
             var result = await _reviewService.EditAsync(reviewId, userId, reviewViewModelFromRequest);
@@ -95,5 +92,11 @@ namespace Findora.Controllers
             }
             return RedirectToAction("Details", "Places", new { id = placeId, fragment = "reviews" });
         }
+
+        //public async Task<IActionResult> GetMyReviews()
+        //{
+        //    var userId = _userManager.GetUserId(User);
+        //    var result = await _reviewService.GetMyReviewsAsync(userId);
+        //}
     }
 }

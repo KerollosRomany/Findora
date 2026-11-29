@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Findora">
+  <path fill="#FF6A13" d="M32 3C19.3 3 9 13.3 9 26c0 15.6 23 35 23 35s23-19.4 23-35C55 13.3 44.7 3 32 3Z"/>
+  <path fill="#fff" d="M30.4 34.2c-4-2.7-9.6-3.7-14.4-2.7V19.2c4.8-1 10.4 0 14.4 2.7v12.3Z"/>
+  <path fill="#fff" d="M33.6 34.2c4-2.7 9.6-3.7 14.4-2.7V19.2c-4.8-1-10.4 0-14.4 2.7v12.3Z"/>
+</svg>

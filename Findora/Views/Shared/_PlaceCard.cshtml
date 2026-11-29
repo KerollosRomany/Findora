@@ -22,31 +22,30 @@
         {
             <div class="ph ph-@((Model.Id % 6) + 1)"><i class="bi bi-@type.Icon"></i></div>
         }
-        <span class="place-badge"><i class="bi bi-@type.Icon"></i>@type.Label</span>
     </div>
     <div class="place-body">
-        <h3 class="place-title">
-            <a class="stretched-link" asp-controller="Places" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
-        </h3>
-        <div class="place-meta"><i class="bi bi-geo-alt"></i>@Model.CityName, @Model.GovernorateName</div>
-        <div class="place-foot">
+        <div class="place-kicker">
+            <span>@type.Label</span>
             @if (Model.AverageRating > 0)
             {
                 <span class="rating"><i class="bi bi-star-fill"></i>@Model.AverageRating.ToString("0.0", CultureInfo.InvariantCulture)</span>
             }
             else
             {
-                <span class="rating"><i class="bi bi-star"></i>New</span>
-            }
-
-            @if (Model.IsOpenNow == true)
-            {
-                <span class="status status-open">Open now</span>
-            }
-            else if (Model.IsOpenNow == false)
-            {
-                <span class="status status-closed">Closed</span>
+                <span class="rating text-muted-2">New</span>
             }
         </div>
+        <h3 class="place-title">
+            <a class="stretched-link" asp-controller="Places" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        </h3>
+        <div class="place-meta">@Model.CityName, @Model.GovernorateName</div>
+        @if (Model.IsOpenNow == true)
+        {
+            <div class="place-foot"><span class="status status-open">Open now</span></div>
+        }
+        else if (Model.IsOpenNow == false)
+        {
+            <div class="place-foot"><span class="status status-closed">Closed</span></div>
+        }
     </div>
 </article>

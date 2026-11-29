@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Page not found";
+}
+
+<section class="status-page">
+    <div class="container">
+        <div class="status-code">4<span>0</span>4</div>
+        <h1>This page does not exist</h1>
+        <p>The link may be broken, or the place was removed. Try searching for another study spot.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Places" asp-action="Index">Explore places</a>
+        <a class="btn btn-ghost btn-lg ms-2" asp-controller="Home" asp-action="Index">Back to home</a>
+    </div>
+</section>

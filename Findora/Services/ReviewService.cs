@@ -80,5 +80,9 @@ namespace Findora.Services
             return ReviewResult.Success;
         }
 
+        public Task<List<ReviewViewModel>> GetMyReviewsAsync(string? userId)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

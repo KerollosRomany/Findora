@@ -4,11 +4,10 @@
 @{
     ViewData["Title"] = "Find your perfect study spot";
 
+    ViewData["NavOverlay"] = true;   // navbar sits on top of the hero photo
+
     var isAuth = User.Identity?.IsAuthenticated ?? false;
     var isAdmin = isAuth && User.IsInRole("Admin");
-
-    // Icons + colours for the "Browse by governorate" tiles.
-    string[] tileIcons = { "buildings", "water", "sun", "bank", "geo-alt", "mortarboard" };
 
     (string Label, string Icon) TypeInfo(PlaceType type) => type switch
     {
@@ -19,73 +18,64 @@
     };
 }
 
-<section class="hero">
+<section class="hero" style="background-image:url('@Url.Content("~/images/hero.jpg")')">
     <div class="container">
-        <div class="row justify-content-center text-center">
-            <div class="col-lg-11 col-xl-10">
-                <span class="hero-eyebrow"><i class="bi bi-geo-alt-fill"></i> Study spots across Egypt</span>
-                <h1 class="mt-4">Find the perfect place to <span class="accent">study</span>, in minutes.</h1>
-                <p class="hero-lead mx-auto mt-3">
-                    Findora brings cafés, libraries, study spaces and co-working spaces together in one place,
-                    with real photos, facilities and reviews from students like you.
-                </p>
-            </div>
-        </div>
-
-        <div class="row justify-content-center mt-5">
-            <div class="col-xl-10">
-                <form class="search-card" asp-controller="Places" asp-action="Index" method="get">
-                    <div class="search-grid">
-                        <div class="search-seg">
-                            <label for="q">Place</label>
-                            <input id="q" name="PlaceName" class="form-control" placeholder="Search by name" autocomplete="off" />
-                        </div>
-
-                        <div class="search-seg">
-                            <label for="homeGovernorate">Governorate</label>
-                            <select asp-for="GovernorateId" id="homeGovernorate" class="form-select">
-                                <option value="">Any governorate</option>
-                                @foreach (var governorate in Model.Governorates)
-                                {
-                                    <option value="@governorate.Id">@governorate.Name</option>
-                                }
-                            </select>
-                        </div>
-
-                        <div class="search-seg">
-                            <label for="homeCity">City</label>
-                            @* home.js fills this list when a governorate is picked. *@
-                            <select asp-for="CityId" id="homeCity" class="form-select" disabled="@(!Model.GovernorateId.HasValue)">
-                                <option value="">@(Model.GovernorateId.HasValue ? "Any city" : "Select a governorate first")</option>
-                                @foreach (var city in Model.Cities)
-                                {
-                                    <option value="@city.Id">@city.Name</option>
-                                }
-                            </select>
-                        </div>
-
-                        <button class="btn btn-primary btn-search" type="submit">
-                            <i class="bi bi-search"></i><span>Search</span>
-                        </button>
-                    </div>
-                </form>
-
-                @if (Model.Governorates.Any())
-                {
-                    <div class="hero-chips">
-                        <span>Popular:</span>
-                        @foreach (var governorate in Model.Governorates.Take(4))
-                        {
-                            <a class="chip-link" asp-controller="Places" asp-action="Index" asp-route-governorateId="@governorate.Id">
-                                <i class="bi bi-geo-alt"></i>@governorate.Name
-                            </a>
-                        }
-                    </div>
-                }
-            </div>
-        </div>
+        <h1>Find where you&rsquo;ll study next.</h1>
+        <p class="hero-lead">Cafés, libraries and study spaces across Egypt.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Places" asp-action="Index">Explore places</a>
     </div>
 </section>
+
+<div class="find-wrap">
+    <div class="container">
+        <form class="search-card" asp-controller="Places" asp-action="Index" method="get">
+            <div class="search-grid">
+                <div class="search-seg">
+                    <label for="q">Place</label>
+                    <input id="q" name="PlaceName" class="form-control" placeholder="Search by name" autocomplete="off" />
+                </div>
+
+                <div class="search-seg">
+                    <label for="homeGovernorate">Governorate</label>
+                    <select asp-for="GovernorateId" id="homeGovernorate" class="form-select">
+                        <option value="">Any governorate</option>
+                        @foreach (var governorate in Model.Governorates)
+                        {
+                            <option value="@governorate.Id">@governorate.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="search-seg">
+                    <label for="homeCity">City</label>
+                    @* home.js fills this list when a governorate is picked. *@
+                    <select asp-for="CityId" id="homeCity" class="form-select" disabled="@(!Model.GovernorateId.HasValue)">
+                        <option value="">@(Model.GovernorateId.HasValue ? "Any city" : "Select a governorate first")</option>
+                        @foreach (var city in Model.Cities)
+                        {
+                            <option value="@city.Id">@city.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-search" type="submit">
+                    <i class="bi bi-search"></i><span>Search</span>
+                </button>
+            </div>
+        </form>
+
+        @if (Model.Governorates.Any())
+        {
+            <div class="hero-chips">
+                <span>Popular:</span>
+                @foreach (var governorate in Model.Governorates.Take(4))
+                {
+                    <a class="chip-link" asp-controller="Places" asp-action="Index" asp-route-governorateId="@governorate.Id">@governorate.Name</a>
+                }
+            </div>
+        }
+    </div>
+</div>
 
 <section class="section">
     <div class="container">
@@ -121,7 +111,8 @@
 
 @if (Model.Governorates.Any())
 {
-    <section class="section bg-soft">
+    @* To change the photo behind this section, replace wwwroot/images/governorates-bg.jpg *@
+    <section class="section parallax-section" style="--section-bg:url('@Url.Content("~/images/governorates-bg.jpg")')">
         <div class="container">
             <div class="section-head">
                 <div>
@@ -129,21 +120,13 @@
                     <p class="section-sub">Start from where you study.</p>
                 </div>
             </div>
-            <div class="row g-3 g-lg-4">
-                @{ var tileIndex = 0; }
-                @foreach (var governorate in Model.Governorates.Take(6))
+            <div class="gov-list">
+                @foreach (var governorate in Model.Governorates.Take(9))
                 {
-                    var tileClass = tileIndex == 0 ? "" : $"c{tileIndex + 1}";
-                    <div class="col-6 col-md-4 col-xl-2">
-                        <a class="city-tile @tileClass" asp-controller="Places" asp-action="Index" asp-route-governorateId="@governorate.Id">
-                            <i class="bi bi-@tileIcons[tileIndex % tileIcons.Length] bg-icon"></i>
-                            <div>
-                                <h3>@governorate.Name</h3>
-                                <small>Explore places</small>
-                            </div>
-                        </a>
-                    </div>
-                    tileIndex++;
+                    <a class="gov-row" asp-controller="Places" asp-action="Index" asp-route-governorateId="@governorate.Id">
+                        <span>@governorate.Name</span>
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
                 }
             </div>
         </div>

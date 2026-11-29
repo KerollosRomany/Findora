@@ -12,6 +12,9 @@
 
     // A page can hide the footer with: ViewData["HideFooter"] = true;
     var hideFooter = ViewData["HideFooter"] is true;
+
+    // A page can put the navbar on top of a photo with: ViewData["NavOverlay"] = true;
+    var navOver = ViewData["NavOverlay"] is true;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -19,23 +22,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Findora</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-mark.svg" />
     <meta name="description" content="Findora helps students discover cafés, libraries, study spaces and co-working spaces across Egypt." />
     <script type="importmap"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="@ViewData["BodyClass"]">
-    <header>
-        <nav class="navbar navbar-expand-lg f-navbar">
+    <header class="@(navOver ? "f-header-over" : "")">
+        <nav class="navbar navbar-expand-lg f-navbar @(navOver ? "over" : "")">
             <div class="container">
                 <a class="f-brand" asp-controller="Home" asp-action="Index">
-                    <span class="f-brand-mark"><i class="bi bi-geo-alt-fill"></i></span>
+                    <img class="f-brand-logo" src="~/images/logo-mark.svg" alt="" width="34" height="34" />
                     <span>Findora</span>
                 </a>
 
@@ -45,7 +49,7 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+                    <ul class="navbar-nav me-auto ms-lg-5">
                         <li class="nav-item">
                             <a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
@@ -143,7 +147,7 @@
                 <div class="row gy-4 gx-lg-5">
                     <div class="col-lg-5">
                         <a class="f-brand" asp-controller="Home" asp-action="Index">
-                            <span class="f-brand-mark"><i class="bi bi-geo-alt-fill"></i></span>
+                            <img class="f-brand-logo" src="~/images/logo-mark.svg" alt="" width="34" height="34" />
                             <span>Findora</span>
                         </a>
                         <p class="about">Find cafés, libraries, study spaces and co-working spaces across Egypt, with real photos, facilities and reviews from students.</p>
