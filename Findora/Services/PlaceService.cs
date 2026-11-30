@@ -66,7 +66,7 @@ namespace Findora.Services
             };
         }
 
-        private async Task<List<PlaceCardViewModel>> ToCardsAsync(IQueryable<Place> query)
+        public async Task<List<PlaceCardViewModel>> ToCardsAsync(IQueryable<Place> query)
         {
             var (day, time) = GetEgyptNow();
             var yesterday = (DayOfWeek)(((int)day + 6) % 7);
@@ -178,7 +178,8 @@ namespace Findora.Services
                             CreatedAt = r.CreatedAt
                         })
                         .ToList(),
-                 
+                    IsFavourite = p.Favourites.Any(f => f.UserId == currentUserId),
+
                     AverageRating = p.Reviews.Average(r => (double?)r.Rating) ?? 0,
                     ReviewsCount = p.Reviews.Count()
                 })

@@ -1,0 +1,56 @@
+@using Findora.ViewModels.Places
+@model List<PlaceCardViewModel>
+
+@{
+    ViewData["Title"] = "My favourites";
+}
+
+<section class="explore-head">
+    <div class="container">
+        <h1 class="section-title">My favourites</h1>
+        <p class="section-sub">
+            @if (Model.Count == 0)
+            {
+                <text>You have not saved any place yet.</text>
+            }
+            else
+            {
+                <text>@Model.Count @(Model.Count == 1 ? "place" : "places") saved</text>
+            }
+        </p>
+    </div>
+</section>
+
+<section class="explore-results">
+    <div class="container">
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="bi bi-heart"></i>
+                <h3 class="h5 mt-3">Nothing here yet</h3>
+                <p>Tap the heart on any place to keep it in this list.</p>
+                <a class="btn btn-primary" asp-controller="Places" asp-action="Index">Explore places</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4 gy-5">
+                @foreach (var place in Model)
+                {
+                    <div class="col-sm-6 col-lg-4 position-relative">
+                        <partial name="_PlaceCard" model="place" />
+
+                        @* Posts to FavouritesController.Toggle(int placeId); the form tag helper adds the antiforgery token. *@
+                        <form class="fav-form" asp-controller="Favourites" asp-action="Toggle" method="post">
+                            <input type="hidden" name="placeId" value="@place.Id" />
+                            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                            <button type="submit" class="fav-btn is-active" title="Remove from favourites" aria-label="Remove @place.Name from favourites">
+                                <i class="bi bi-heart-fill"></i>
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

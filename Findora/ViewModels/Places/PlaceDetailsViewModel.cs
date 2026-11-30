@@ -22,6 +22,7 @@ namespace Findora.ViewModels.Places
         public bool? IsOpenNow { get; set; }
         public double AverageRating { get; set; }
         public int ReviewsCount { get; set; }
+        public bool IsFavourite { get; set; }
     }
 
     public class WorkingHourViewModel

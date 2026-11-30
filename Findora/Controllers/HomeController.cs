@@ -22,7 +22,7 @@ namespace Findora.Controllers
             var model = new HomeViewModel
             {
                 Governorates = await _locationService.GetAllGovernoratesAsync(),
-                LatestPlaces = await _placeService.GetLatestPlacesAsync(8)
+                LatestPlaces = await _placeService.GetLatestPlacesAsync(4)
             };
             return View(model);
         }

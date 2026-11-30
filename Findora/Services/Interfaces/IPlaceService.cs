@@ -1,6 +1,7 @@
-﻿using Findora.ViewModels.ExplorePage;
-using Findora.ViewModels.Places;
+﻿using Findora.Models;
 using Findora.ViewModels.Common;
+using Findora.ViewModels.ExplorePage;
+using Findora.ViewModels.Places;
 
 namespace Findora.Services.Interfaces
 {
@@ -12,5 +13,7 @@ namespace Findora.Services.Interfaces
 
         Task<PagedResult<PlaceCardViewModel>> SearchAsync(ExploreFilterViewModel exploreFilterViewModel, int pageSize);
         Task<List<LookupItemViewModel>> GetAmenitiesAsync();
+        Task<List<PlaceCardViewModel>> ToCardsAsync(IQueryable<Place> query);
+
     }
 }

@@ -92,11 +92,5 @@ namespace Findora.Controllers
             }
             return RedirectToAction("Details", "Places", new { id = placeId, fragment = "reviews" });
         }
-
-        //public async Task<IActionResult> GetMyReviews()
-        //{
-        //    var userId = _userManager.GetUserId(User);
-        //    var result = await _reviewService.GetMyReviewsAsync(userId);
-        //}
     }
 }

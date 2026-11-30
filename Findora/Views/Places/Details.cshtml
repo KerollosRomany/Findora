@@ -385,6 +385,32 @@
                     </a>
                 }
                 <a class="btn btn-soft w-100 mt-2" href="#reviews"><i class="bi bi-chat-square-text me-1"></i> Reviews</a>
+
+                @* ---------- Favourite (Student: toggle | Guest: login first | Admin: hidden) ---------- *@
+                @if (User.IsInRole("Student"))
+                {
+                    <form asp-controller="Favourites" asp-action="Toggle" method="post" class="mt-2">
+                        <input type="hidden" name="placeId" value="@Model.Id" />
+                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                        <button type="submit" class="btn btn-soft w-100">
+                            @if (Model.IsFavourite)
+                            {
+                                <i class="bi bi-heart-fill me-1" style="color:var(--f-600)"></i> <span>Saved to favourites</span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-heart me-1"></i> <span>Save to favourites</span>
+                            }
+                        </button>
+                    </form>
+                }
+                else if (!isAuth)
+                {
+                    <a class="btn btn-soft w-100 mt-2" asp-controller="Account" asp-action="Login"
+                       asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                        <i class="bi bi-heart me-1"></i> Log in to save
+                    </a>
+                }
             </aside>
         </div>
     </div>
