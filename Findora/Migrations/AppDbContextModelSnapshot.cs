@@ -329,6 +329,21 @@ namespace Findora.Migrations
                     b.ToTable("PlaceSuggestions");
                 });
 
+            modelBuilder.Entity("Findora.Models.PlaceSuggestionAmenity", b =>
+                {
+                    b.Property<int>("PlaceSuggestionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AmenityId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlaceSuggestionId", "AmenityId");
+
+                    b.HasIndex("AmenityId");
+
+                    b.ToTable("PlaceSuggestionAmenities");
+                });
+
             modelBuilder.Entity("Findora.Models.PlaceWorkingHour", b =>
                 {
                     b.Property<int>("Id")
@@ -645,6 +660,25 @@ namespace Findora.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Findora.Models.PlaceSuggestionAmenity", b =>
+                {
+                    b.HasOne("Findora.Models.Amenity", "Amenity")
+                        .WithMany("PlaceSuggestionAmenities")
+                        .HasForeignKey("AmenityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Findora.Models.PlaceSuggestion", "PlaceSuggestion")
+                        .WithMany("PlaceSuggestionAmenities")
+                        .HasForeignKey("PlaceSuggestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Amenity");
+
+                    b.Navigation("PlaceSuggestion");
+                });
+
             modelBuilder.Entity("Findora.Models.PlaceWorkingHour", b =>
                 {
                     b.HasOne("Findora.Models.Place", "Place")
@@ -729,6 +763,8 @@ namespace Findora.Migrations
             modelBuilder.Entity("Findora.Models.Amenity", b =>
                 {
                     b.Navigation("PlaceAmenities");
+
+                    b.Navigation("PlaceSuggestionAmenities");
                 });
 
             modelBuilder.Entity("Findora.Models.ApplicationUser", b =>
@@ -761,6 +797,11 @@ namespace Findora.Migrations
                     b.Navigation("Reviews");
 
                     b.Navigation("WorkingHours");
+                });
+
+            modelBuilder.Entity("Findora.Models.PlaceSuggestion", b =>
+                {
+                    b.Navigation("PlaceSuggestionAmenities");
                 });
 #pragma warning restore 612, 618
         }

@@ -8,4 +8,7 @@ public class Amenity
 
     public ICollection<PlaceAmenity> PlaceAmenities { get; set; }
         = new List<PlaceAmenity>();
+
+    public ICollection<PlaceSuggestionAmenity> PlaceSuggestionAmenities { get; set; }
+        = new List<PlaceSuggestionAmenity>();
 }

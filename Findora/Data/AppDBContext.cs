@@ -22,6 +22,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<PlaceSuggestion> PlaceSuggestions { get; set; }
     public DbSet<PlaceWorkingHour> WorkingHours { get; set; }
     public DbSet<Review> Reviews { get; set; }
+    public DbSet<PlaceSuggestionAmenity> PlaceSuggestionAmenities { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

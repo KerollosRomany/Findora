@@ -87,7 +87,8 @@
         </div>
     </div>
 
-    @* ---------- Photos ---------- *@
+    @* ---------- Photos (+ favourite heart on top of the photos) ---------- *@
+    <div class="position-relative">
     @if (gallery.Count > 0)
     {
         <div class="gallery has-@gallery.Count">
@@ -114,6 +115,31 @@
             <div class="g-item g-main" style="cursor:default"><div class="ph ph-1"><i class="bi bi-@placeType.Icon"></i></div></div>
         </div>
     }
+
+    @if (User.IsInRole("Student"))
+    {
+        <form class="fav-form" asp-controller="Favourites" asp-action="Toggle" method="post">
+            <input type="hidden" name="placeId" value="@Model.Id" />
+            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+            <button type="submit" class="fav-btn @(Model.IsFavourite ? "is-active" : "")"
+                    title="@(Model.IsFavourite ? "Remove from favourites" : "Save to favourites")"
+                    aria-label="@(Model.IsFavourite ? "Remove from favourites" : "Save to favourites")"
+                    aria-pressed="@(Model.IsFavourite ? "true" : "false")">
+                <i class="bi bi-heart@(Model.IsFavourite ? "-fill" : "")"></i>
+            </button>
+        </form>
+    }
+    else if (!isAuth)
+    {
+        <div class="fav-form">
+            <a class="fav-btn" asp-controller="Account" asp-action="Login"
+               asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+               title="Log in to save" aria-label="Log in to save this place">
+                <i class="bi bi-heart"></i>
+            </a>
+        </div>
+    }
+    </div>
 
     <div class="row gy-4 gx-lg-5 mt-1">
         <div class="col-lg-8">

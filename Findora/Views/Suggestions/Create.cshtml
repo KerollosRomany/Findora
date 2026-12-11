@@ -1,0 +1,159 @@
+@using Findora.Enums
+@using Findora.ViewModels.Places
+@model PlaceSuggestionFormViewModel
+
+@{
+    ViewData["Title"] = "Suggest a place";
+    ViewData["NavOverlay"] = true;   // navbar sits on top of the photo, like the home page
+
+    var bg = Url.Content("~/images/hero.jpg");
+
+    // value, label, icon
+    var types = new List<(PlaceType Value, string Label, string Icon)>
+    {
+        (PlaceType.Cafe, "Café", "cup-hot"),
+        (PlaceType.Library, "Library", "book"),
+        (PlaceType.WorkSpace, "Workspace", "laptop")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/suggestions.css" asp-append-version="true" />
+}
+
+<section class="page-band" style="--band-img:url('@bg')">
+    <div class="container">
+        <h1>Suggest a place</h1>
+        <p class="page-band-lead">Know a study spot we have not listed? Tell us about it. We review every suggestion before it goes live.</p>
+    </div>
+</section>
+
+<section class="sg-wrap">
+    <div class="container">
+        <div class="row g-4 g-xl-5">
+            <div class="col-lg-8">
+                <form id="suggestForm" class="sg-form" asp-controller="Suggestions" asp-action="Create" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <fieldset class="sg-block">
+                        <legend>About the place</legend>
+
+                        <div class="mb-4">
+                            <label class="form-label" asp-for="Name">Place name</label>
+                            <input asp-for="Name" class="form-control" maxlength="150" placeholder="e.g. Quiet Side Café" autocomplete="off" />
+                            <span asp-validation-for="Name"></span>
+                        </div>
+
+                        <div>
+                            <span class="form-label d-block" id="typeLabel">Type</span>
+                            <div class="type-grid" role="radiogroup" aria-labelledby="typeLabel">
+                                @foreach (var t in types)
+                                {
+                                    <div class="type-tile">
+                                        <input type="radio" name="Type" id="type-@((int)t.Value)" value="@((int)t.Value)"
+                                               data-label="@t.Label" data-icon="@t.Icon"
+                                               checked="@(Model.Type == t.Value)" />
+                                        <label for="type-@((int)t.Value)"><i class="bi bi-@t.Icon"></i><span>@t.Label</span></label>
+                                    </div>
+                                }
+                            </div>
+                            <span asp-validation-for="Type"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="sg-block">
+                        <legend>Where is it?</legend>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="suggGovernorate">Governorate</label>
+                                <select asp-for="GovernorateId" id="suggGovernorate" class="form-select">
+                                    <option value="">Choose a governorate</option>
+                                    @foreach (var g in Model.Governorates)
+                                    {
+                                        <option value="@g.Id" selected="@(Model.GovernorateId == g.Id)">@g.Name</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="GovernorateId"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="suggCity">City</label>
+                                @* suggestion.js fills this list when a governorate is picked. *@
+                                <select asp-for="CityId" id="suggCity" class="form-select" disabled="@(!Model.GovernorateId.HasValue)">
+                                    <option value="">@(Model.GovernorateId.HasValue ? "Choose a city" : "Select a governorate first")</option>
+                                    @foreach (var c in Model.Cities)
+                                    {
+                                        <option value="@c.Id" selected="@(Model.CityId == c.Id)">@c.Name</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="CityId"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label" asp-for="Address">Address</label>
+                            <input asp-for="Address" class="form-control" maxlength="300" placeholder="Street, area" autocomplete="off" />
+                            <span asp-validation-for="Address"></span>
+                        </div>
+                    </fieldset>
+
+                    @if (Model.Amenities.Any())
+                    {
+                        <fieldset class="sg-block">
+                            <legend>Facilities <span class="sg-hint">(optional)</span></legend>
+                            <div class="chip-grid">
+                                @foreach (var a in Model.Amenities)
+                                {
+                                    <div class="chip-check">
+                                        <input type="checkbox" id="amenity-@a.Id" name="SelectedAmenityIds" value="@a.Id"
+                                               checked="@Model.SelectedAmenityIds.Contains(a.Id)" />
+                                        <label for="amenity-@a.Id">@a.Name</label>
+                                    </div>
+                                }
+                            </div>
+                        </fieldset>
+                    }
+
+                    <div class="sg-actions">
+                        <button type="submit" id="suggestSubmit" class="btn btn-primary btn-lg">Send suggestion</button>
+                        <a class="btn btn-ghost btn-lg" asp-controller="Suggestions" asp-action="Mine">My suggestions</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="sg-side" aria-label="Preview">
+                    <h2 class="sg-side-title"><span class="sg-live"></span> Live preview</h2>
+
+                    <div class="sg-pv is-empty" id="pvCard">
+                        <article class="place-card">
+                            <div class="place-media">
+                                <div class="ph ph-3"><i class="bi bi-geo-alt" id="pvIcon"></i></div>
+                            </div>
+                            <div class="place-body">
+                                <div class="place-kicker">
+                                    <span id="pvType">Type</span>
+                                    <span class="rating text-muted-2">New</span>
+                                </div>
+                                <h3 class="place-title" id="pvName">Place name</h3>
+                                <div class="place-meta" id="pvWhere">City, Governorate</div>
+                                <div class="sg-pv-chips" id="pvChips"></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <ul class="sg-next">
+                        <li><i class="bi bi-send"></i><div><strong>You send it</strong>It shows up in My suggestions as pending.</div></li>
+                        <li><i class="bi bi-patch-check"></i><div><strong>We review it</strong>Our team checks the details and adds photos and opening hours.</div></li>
+                        <li><i class="bi bi-geo-alt"></i><div><strong>Students find it</strong>Once approved, it is listed for everyone.</div></li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/suggestion.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,121 @@
+@using System.Globalization
+@using Findora.Enums
+@using Findora.ViewModels.Places
+@model List<PlaceSuggestionViewModel>
+
+@{
+    ViewData["Title"] = "My suggestions";
+    ViewData["NavOverlay"] = true;
+
+    var bg = Url.Content("~/images/hero.jpg");
+
+    var total = Model.Count;
+    var pending = Model.Count(s => s.Status == PlaceSuggestionStatus.Pending);
+    var approved = Model.Count(s => s.Status == PlaceSuggestionStatus.Approved);
+    var rejected = Model.Count(s => s.Status == PlaceSuggestionStatus.Rejected);
+
+    (string Label, string Icon) TypeInfo(PlaceType type) => type switch
+    {
+        PlaceType.Cafe => ("Café", "cup-hot"),
+        PlaceType.Library => ("Library", "book"),
+        PlaceType.WorkSpace => ("Workspace", "laptop"),
+        _ => (type.ToString(), "geo-alt")
+    };
+
+    (string Css, string Note) StatusInfo(PlaceSuggestionStatus status) => status switch
+    {
+        PlaceSuggestionStatus.Approved => ("approved", "Added to Findora"),
+        PlaceSuggestionStatus.Rejected => ("rejected", "Not added"),
+        _ => ("", "Waiting for our review")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/suggestions.css" asp-append-version="true" />
+}
+
+<section class="page-band" style="--band-img:url('@bg')">
+    <div class="container">
+        <div class="page-band-row">
+            <div>
+                <h1>My suggestions</h1>
+                <p class="page-band-lead">Places you suggested, and what happened to them.</p>
+            </div>
+            <a class="btn btn-primary btn-lg" asp-controller="Suggestions" asp-action="Create"><i class="bi bi-plus-lg me-1"></i> Suggest a place</a>
+        </div>
+    </div>
+</section>
+
+<section class="sg-wrap">
+    <div class="container">
+        @if (total == 0)
+        {
+            <div class="sg-form">
+                <div class="empty-state">
+                    <i class="bi bi-lightbulb"></i>
+                    <h3 class="h5 mt-3">No suggestions yet</h3>
+                    <p>When you suggest a place, you can follow its status here.</p>
+                    <a class="btn btn-primary" asp-controller="Suggestions" asp-action="Create">Suggest your first place</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="sg-stats" id="sgFilters" role="group" aria-label="Filter by status">
+                <button type="button" class="sg-stat is-active" data-filter="all" aria-pressed="true">
+                    <span class="sg-stat-num">@total</span>
+                    <span class="sg-stat-label"><span class="sg-dot"></span>All</span>
+                </button>
+                <button type="button" class="sg-stat" data-filter="Pending" aria-pressed="false">
+                    <span class="sg-stat-num">@pending</span>
+                    <span class="sg-stat-label"><span class="sg-dot pending"></span>Pending</span>
+                </button>
+                <button type="button" class="sg-stat" data-filter="Approved" aria-pressed="false">
+                    <span class="sg-stat-num">@approved</span>
+                    <span class="sg-stat-label"><span class="sg-dot approved"></span>Approved</span>
+                </button>
+                <button type="button" class="sg-stat" data-filter="Rejected" aria-pressed="false">
+                    <span class="sg-stat-num">@rejected</span>
+                    <span class="sg-stat-label"><span class="sg-dot rejected"></span>Rejected</span>
+                </button>
+            </div>
+
+            <div class="sg-cards" id="sgCards">
+                @foreach (var item in Model)
+                {
+                    var type = TypeInfo(item.Type);
+                    var status = StatusInfo(item.Status);
+
+                    <article class="sg-card" data-status="@item.Status">
+                        <div class="sg-ico"><i class="bi bi-@type.Icon"></i></div>
+                        <div>
+                            <div class="sg-card-name">@item.Name</div>
+                            <div class="sg-card-meta">@type.Label &middot; @item.CityName, @item.GovernorateName</div>
+                            @if (item.Amenities.Any())
+                            {
+                                <div class="sg-pv-chips">
+                                    @foreach (var a in item.Amenities)
+                                    {
+                                        <span class="sg-pv-chip">@a.Name</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                        <div class="sg-card-side">
+                            <div>
+                                <div class="sg-pill @status.Css">@item.Status</div>
+                                <div class="sg-card-note">@status.Note</div>
+                            </div>
+                            <div class="sg-card-date">@item.CreatedAt.ToString("d MMM yyyy", CultureInfo.InvariantCulture)</div>
+                        </div>
+                    </article>
+                }
+                <div class="sg-none" id="sgNone" hidden>No suggestions with this status.</div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/suggestion-list.js" asp-append-version="true"></script>
+}

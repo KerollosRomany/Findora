@@ -31,6 +31,7 @@ namespace Findora
             builder.Services.AddScoped<IPlaceService, PlaceService>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
             builder.Services.AddScoped<IFavouriteService, FavouriteService>();
+            builder.Services.AddScoped<ISuggestionService, SuggestionService>();
 
             var app = builder.Build();
 

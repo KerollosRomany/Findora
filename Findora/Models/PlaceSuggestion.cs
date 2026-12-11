@@ -19,4 +19,7 @@ public class PlaceSuggestion
 
     public string UserId { get; set; }
     public ApplicationUser User { get; set; }
+
+    public ICollection<PlaceSuggestionAmenity> PlaceSuggestionAmenities { get; set; }
+        = new List<PlaceSuggestionAmenity>();
 }

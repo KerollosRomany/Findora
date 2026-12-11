@@ -12,6 +12,5 @@ namespace Findora.ViewModels.Places
         public string MainImageUrl { get; set; }
         public bool? IsOpenNow { get; set; }
         public double AverageRating { get; set; }
-        public bool IsFavourite { get; set; }
     }
 }
