@@ -14,5 +14,6 @@ namespace Findora.ViewModels.Places
         public DateTime CreatedAt { get; set; }
         public PlaceSuggestionStatus Status { get; set; }
         public List<LookupItemViewModel> Amenities { get; set; } = new();
+        public int? PlaceId { get; set; }
     }
 }

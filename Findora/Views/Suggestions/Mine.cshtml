@@ -85,11 +85,21 @@
                 {
                     var type = TypeInfo(item.Type);
                     var status = StatusInfo(item.Status);
+                    var isApproved = item.Status == PlaceSuggestionStatus.Approved;
+                    var canOpen = isApproved && item.PlaceId.HasValue;
+                    var note = isApproved && !item.PlaceId.HasValue ? "No longer listed" : status.Note;
 
                     <article class="sg-card" data-status="@item.Status">
                         <div class="sg-ico"><i class="bi bi-@type.Icon"></i></div>
                         <div>
-                            <div class="sg-card-name">@item.Name</div>
+                            @if (canOpen)
+                            {
+                                <a class="sg-card-name sg-card-link" asp-controller="Places" asp-action="Details" asp-route-id="@item.PlaceId">@item.Name</a>
+                            }
+                            else
+                            {
+                                <div class="sg-card-name">@item.Name</div>
+                            }
                             <div class="sg-card-meta">@type.Label &middot; @item.CityName, @item.GovernorateName</div>
                             @if (item.Amenities.Any())
                             {
@@ -104,7 +114,11 @@
                         <div class="sg-card-side">
                             <div>
                                 <div class="sg-pill @status.Css">@item.Status</div>
-                                <div class="sg-card-note">@status.Note</div>
+                                <div class="sg-card-note">@note</div>
+                                @if (canOpen)
+                                {
+                                    <a class="sg-card-open" asp-controller="Places" asp-action="Details" asp-route-id="@item.PlaceId">View place <i class="bi bi-arrow-right"></i></a>
+                                }
                             </div>
                             <div class="sg-card-date">@item.CreatedAt.ToString("d MMM yyyy", CultureInfo.InvariantCulture)</div>
                         </div>

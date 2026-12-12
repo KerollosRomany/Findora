@@ -127,6 +127,11 @@
 .sg-pill.rejected::before { background: #d92d20; }
 .sg-card-note { color: var(--f-muted); font-size: .9rem; margin-top: .2rem; }
 .sg-card-date { color: var(--f-muted); font-size: .85rem; margin-top: .55rem; }
+.sg-card-link { display: block; text-decoration: none; }
+.sg-card-link:hover { color: var(--f-600); }
+.sg-card-open { display: inline-block; margin-top: .5rem; font-weight: 600; font-size: .95rem; color: var(--f-600); text-decoration: none; }
+.sg-card-open:hover { color: var(--f-700); text-decoration: underline; }
+.sg-card-link:focus-visible, .sg-card-open:focus-visible { outline: 3px solid rgba(255, 106, 19, .45); outline-offset: 3px; }
 .sg-none { padding: 3rem 0; text-align: center; color: var(--f-muted); }
 
 @media (max-width: 991.98px) {

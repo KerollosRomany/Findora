@@ -37,5 +37,10 @@ public class PlaceSuggestionConfiguration : IEntityTypeConfiguration<PlaceSugges
             .WithMany(x => x.PlaceSuggestions)
             .HasForeignKey(x => x.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(x => x.Place)
+            .WithMany()
+            .HasForeignKey(x => x.PlaceId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

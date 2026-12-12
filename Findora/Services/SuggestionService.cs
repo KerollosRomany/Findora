@@ -71,6 +71,7 @@ namespace Findora.Services
                     GovernorateName = s.City.Governorate.Name,
                     CreatedAt = s.CreatedAt,
                     Status = s.Status,
+                    PlaceId = s.PlaceId,
                     Amenities = s.PlaceSuggestionAmenities
                         .Select(sa => new LookupItemViewModel
                         {

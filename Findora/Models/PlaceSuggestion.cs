@@ -16,6 +16,8 @@ public class PlaceSuggestion
     public int CityId { get; set; }
     public City City { get; set; }
 
+    public int? PlaceId { get; set; }
+    public Place? Place { get; set; }
 
     public string UserId { get; set; }
     public ApplicationUser User { get; set; }
