@@ -26,7 +26,9 @@ namespace Findora.Controllers
         public IActionResult Login(string? returnUrl)
         {
             if (User.Identity?.IsAuthenticated == true)
-                return RedirectToAction("Index", "Home");
+                return User.IsInRole(AppRoles.Admin)
+                    ? RedirectToAction("Index", "Dashboard", new { area = "Admin" })
+                    : RedirectToAction("Index", "Home");
             ViewData["ReturnUrl"] = returnUrl;
             return View("Login");
         }
@@ -48,8 +50,19 @@ namespace Findora.Controllers
                         lockoutOnFailure: true);
                     if (found.Succeeded)
                     {
-                        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
-                            return LocalRedirect(returnUrl);
+                        var isLocal = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl);
+
+                        if (await _userManager.IsInRoleAsync(appUser, AppRoles.Admin))
+                        {
+                            if (isLocal && returnUrl!.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase))
+                                return LocalRedirect(returnUrl);
+
+                            return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+                        }
+
+                        if (isLocal)
+                            return LocalRedirect(returnUrl!);
+
                         return RedirectToAction("Index", "Home");
                     }
                 }

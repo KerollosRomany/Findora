@@ -1,0 +1,92 @@
+@using System.Globalization
+@model Findora.ViewModels.Admin.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var pending = Model.PendingSuggestionsCount;
+    var approved = Model.ApprovedSuggestionsCount;
+    var rejected = Model.RejectedSuggestionsCount;
+    var total = pending + approved + rejected;
+
+    // Width of each part of the status bar, as a percentage of all suggestions.
+    string Pct(int count) =>
+        total == 0 ? "0" : (count * 100.0 / total).ToString("0.##", CultureInfo.InvariantCulture);
+}
+
+<div class="adm-head">
+    <div>
+        <h1>Dashboard</h1>
+        <p>What needs your attention on Findora.</p>
+    </div>
+    <a class="btn btn-primary" asp-area="Admin" asp-controller="Places" asp-action="Create">
+        <i class="bi bi-plus-lg me-1"></i> Add place
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="adm-panel adm-focus @(pending == 0 ? "is-clear" : "")" aria-labelledby="focusTitle">
+            <div class="adm-focus-num" aria-hidden="true">@pending</div>
+            <div>
+                @if (pending > 0)
+                {
+                    <h2 id="focusTitle" class="adm-focus-title">@(pending == 1 ? "Suggestion" : "Suggestions") waiting for review</h2>
+                    <p class="adm-focus-text">Students suggested these places. Open each one, fill in what is missing, and add it to Findora.</p>
+                    <a class="btn btn-primary" asp-area="Admin" asp-controller="Suggestions" asp-action="Index">Review suggestions</a>
+                }
+                else
+                {
+                    <h2 id="focusTitle" class="adm-focus-title">No suggestions waiting</h2>
+                    <p class="adm-focus-text">When a student suggests a place, it will show up here.</p>
+                    <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Suggestions" asp-action="Index">Open suggestions</a>
+                }
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="adm-panel" aria-label="Totals">
+            <ul class="adm-stats">
+                <li>
+                    <a class="adm-stat" asp-area="Admin" asp-controller="Places" asp-action="Index">
+                        <span class="adm-stat-num">@Model.PlacesCount</span>
+                        <span class="adm-stat-label">Places</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                <li>
+                    <div class="adm-stat">
+                        <span class="adm-stat-num">@Model.StudentsCount</span>
+                        <span class="adm-stat-label">Students</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="adm-stat">
+                        <span class="adm-stat-num">@Model.ReviewsCount</span>
+                        <span class="adm-stat-label">Reviews</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="col-12">
+        <section class="adm-panel adm-suggestions" aria-label="Suggestions by status">
+            <div class="adm-total">
+                <b>@total</b>
+                <span class="adm-stat-label">@(total == 1 ? "suggestion" : "suggestions") in total</span>
+            </div>
+            <div class="adm-bar" role="img"
+                 aria-label="@pending pending, @approved approved, @rejected rejected">
+                <span class="pending" style="width:@(Pct(pending))%"></span>
+                <span class="approved" style="width:@(Pct(approved))%"></span>
+                <span class="rejected" style="width:@(Pct(rejected))%"></span>
+            </div>
+            <ul class="adm-legend">
+                <li><i class="pending"></i><b>@pending</b> Pending</li>
+                <li><i class="approved"></i><b>@approved</b> Approved</li>
+                <li><i class="rejected"></i><b>@rejected</b> Rejected</li>
+            </ul>
+        </section>
+    </div>
+</div>

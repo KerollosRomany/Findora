@@ -1,0 +1,28 @@
+@{
+    // Used twice: in the desktop sidebar and in the mobile menu (offcanvas).
+    var email = User.Identity?.Name ?? string.Empty;
+    var current = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    string Active(string controller) =>
+        string.Equals(current, controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<nav class="adm-nav" aria-label="Admin sections">
+    <a class="adm-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+    <a class="adm-link @Active("Places")" asp-area="Admin" asp-controller="Places" asp-action="Index">
+        <i class="bi bi-geo-alt"></i> Places
+    </a>
+    <a class="adm-link @Active("Suggestions")" asp-area="Admin" asp-controller="Suggestions" asp-action="Index">
+        <i class="bi bi-lightbulb"></i> Suggestions
+    </a>
+</nav>
+
+<div class="adm-side-foot">
+    <a class="adm-link" asp-area="" asp-controller="Home" asp-action="Index">
+        <i class="bi bi-box-arrow-up-right"></i> View site
+    </a>
+    <div class="adm-user">@email</div>
+    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="adm-link adm-logout"><i class="bi bi-box-arrow-right"></i> Log out</button>
+    </form>
+</div>

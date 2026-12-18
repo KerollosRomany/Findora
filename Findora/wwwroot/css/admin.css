@@ -1,0 +1,137 @@
+/* =====================================================================
+   Findora Admin (Area "Admin")
+   Same tokens as site.css (orange + ink + Archivo). A dark sidebar tells
+   the admin they are in a different space from the student site.
+   ===================================================================== */
+
+body.adm-body { background: var(--f-soft); }
+
+/* ---------- Shell ---------- */
+.adm { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.adm-main { min-width: 0; }
+.adm-content { padding: 2.5rem clamp(1.25rem, 3vw, 3rem) 4rem; max-width: 1180px; }
+
+/* ---------- Sidebar ---------- */
+.adm-side {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 1.5rem 1rem 1.25rem;
+  background: var(--f-ink); color: rgba(255, 255, 255, .72);
+  overflow-y: auto;
+}
+.adm-brand {
+  display: flex; align-items: center; gap: .6rem;
+  padding: 0 .5rem; margin-bottom: 2rem;
+  font-family: var(--f-display); font-weight: 700; font-size: 1.3rem;
+  color: #fff; text-decoration: none;
+}
+.adm-brand:hover { color: #fff; }
+.adm-tag {
+  margin-left: auto;
+  padding: .28rem .5rem;
+  font: 600 .75rem/1 var(--f-display);
+  background: var(--f-500); color: #fff; border-radius: 2px;
+}
+
+.adm-nav { display: flex; flex-direction: column; gap: 2px; }
+.adm-link {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .7rem .75rem;
+  border: 0; border-left: 3px solid transparent; border-radius: 0 2px 2px 0;
+  background: none; color: inherit; font: inherit; font-weight: 500;
+  text-align: left; text-decoration: none; cursor: pointer;
+}
+.adm-link i { width: 1.25rem; font-size: 1.1rem; text-align: center; }
+.adm-link:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.adm-link.active { color: #fff; background: rgba(255, 255, 255, .09); border-left-color: var(--f-500); }
+.adm-link:focus-visible { outline: 2px solid var(--f-400); outline-offset: -2px; }
+
+.adm-side-foot {
+  margin-top: auto; padding-top: 1rem;
+  display: flex; flex-direction: column; gap: 2px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.adm-side-foot form { margin: 0; }
+.adm-logout { width: 100%; }
+.adm-user { padding: .6rem .75rem; font-size: .9rem; color: rgba(255, 255, 255, .55); overflow-wrap: anywhere; }
+
+/* ---------- Mobile: top bar + offcanvas ---------- */
+.adm-top {
+  position: sticky; top: 0; z-index: 1030;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .7rem 1rem; background: var(--f-ink);
+}
+.adm-top .adm-brand { margin: 0; padding: 0; font-size: 1.15rem; }
+.adm-top .adm-tag { margin-left: .4rem; }
+.adm-menu-btn {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid rgba(255, 255, 255, .3); border-radius: 2px;
+  background: none; color: #fff; font-size: 1.5rem; line-height: 1;
+}
+.adm-menu-btn:focus-visible { outline: 2px solid var(--f-400); outline-offset: 2px; }
+.adm-off { width: 280px; background: var(--f-ink); color: rgba(255, 255, 255, .72); }
+.adm-off-body { display: flex; flex-direction: column; }
+.adm-off .adm-brand { margin-bottom: 0; padding: 0; }
+
+@media (max-width: 991.98px) {
+  .adm { grid-template-columns: minmax(0, 1fr); }
+  .adm-side { display: none; }
+  .adm-content { padding-top: 1.75rem; }
+}
+
+/* Flash messages sit at the top of the admin page (there is no tall navbar). */
+.adm-main .f-toast-wrap { top: 1rem; }
+@media (max-width: 991.98px) { .adm-main .f-toast-wrap { top: 76px; } }
+
+/* ---------- Page header ---------- */
+.adm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.adm-head h1 {
+  margin: 0; color: var(--f-ink);
+  font-family: var(--f-display); font-stretch: 88%; font-weight: 700;
+  font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1;
+}
+.adm-head p { margin: .35rem 0 0; color: var(--f-muted); }
+
+/* ---------- Panels ---------- */
+.adm-panel { background: #fff; border: 1px solid var(--f-line); border-radius: var(--f-radius); height: 100%; }
+
+/* The one thing the admin should act on: suggestions waiting. */
+.adm-focus {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem;
+  min-height: 280px; padding: 2rem;
+  border-top: 4px solid var(--f-500);
+}
+.adm-focus-num {
+  font-family: var(--f-display); font-stretch: 75%; font-weight: 800;
+  font-size: clamp(4.5rem, 10vw, 7rem); line-height: .85; color: var(--f-500);
+}
+.adm-focus.is-clear { border-top-color: var(--f-line); }
+.adm-focus.is-clear .adm-focus-num { color: var(--f-line); }
+.adm-focus-title { margin: 0 0 .4rem; font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; color: var(--f-ink); }
+.adm-focus-text { margin: 0 0 1.25rem; max-width: 46ch; color: var(--f-muted); }
+
+/* Totals */
+.adm-stats { margin: 0; padding: 0; list-style: none; }
+.adm-stats li + li { border-top: 1px solid var(--f-line); }
+.adm-stat { display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.5rem; color: inherit; text-decoration: none; }
+.adm-stat-num { min-width: 4rem; font-family: var(--f-display); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--f-ink); }
+.adm-stat-label { color: var(--f-muted); font-weight: 500; }
+.adm-stat > i { margin-left: auto; color: var(--f-muted); }
+a.adm-stat:hover { background: var(--f-soft); }
+a.adm-stat:hover > i { color: var(--f-700); }
+a.adm-stat:focus-visible { outline: 3px solid rgba(255, 106, 19, .45); outline-offset: -3px; }
+
+/* Suggestions by status (colours match the status dots on the student's "My suggestions" page) */
+.adm-suggestions { height: auto; padding: 1.75rem 2rem; }
+.adm-total { display: flex; align-items: baseline; gap: .6rem; margin-bottom: 1.25rem; }
+.adm-total b { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--f-ink); }
+.adm-bar { display: flex; height: 14px; overflow: hidden; background: var(--f-soft-2); border-radius: 2px; }
+.adm-bar span { display: block; height: 100%; }
+.adm-bar .pending, .adm-legend .pending { background: #e0a100; }
+.adm-bar .approved, .adm-legend .approved { background: #1f9d63; }
+.adm-bar .rejected, .adm-legend .rejected { background: #d92d20; }
+.adm-legend { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.adm-legend li { display: flex; align-items: center; gap: .5rem; color: var(--f-muted); }
+.adm-legend b { font-family: var(--f-display); font-size: 1.25rem; color: var(--f-ink); }
+.adm-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+@media (max-width: 575.98px) { .adm-suggestions { padding: 1.25rem; } }

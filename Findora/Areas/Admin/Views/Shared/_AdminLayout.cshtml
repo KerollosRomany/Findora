@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>@ViewData["Title"] - Findora Admin</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-mark.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="adm-body">
+    <div class="adm">
+        <aside class="adm-side">
+            <a class="adm-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                <img src="~/images/logo-mark.svg" alt="" width="32" height="32" />
+                <span>Findora</span>
+                <span class="adm-tag">Admin</span>
+            </a>
+            <partial name="_AdminNav" />
+        </aside>
+
+        <div class="adm-main">
+            <header class="adm-top d-lg-none">
+                <a class="adm-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <img src="~/images/logo-mark.svg" alt="" width="30" height="30" />
+                    <span>Findora</span>
+                    <span class="adm-tag">Admin</span>
+                </a>
+                <button class="adm-menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#admMenu"
+                        aria-controls="admMenu" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </header>
+
+            @if (TempData["Success"] is string successMessage)
+            {
+                <div class="f-toast-wrap">
+                    <div class="alert f-alert f-alert-success alert-dismissible fade show" role="alert" data-autohide>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>@successMessage</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+            @if (TempData["Error"] is string errorMessage)
+            {
+                <div class="f-toast-wrap">
+                    <div class="alert f-alert f-alert-error alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span>@errorMessage</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+
+            <main id="main" class="adm-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start adm-off" tabindex="-1" id="admMenu" aria-label="Admin menu">
+        <div class="offcanvas-header">
+            <span class="adm-brand m-0">
+                <img src="~/images/logo-mark.svg" alt="" width="30" height="30" />
+                <span>Findora</span>
+                <span class="adm-tag">Admin</span>
+            </span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body adm-off-body">
+            <partial name="_AdminNav" />
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
