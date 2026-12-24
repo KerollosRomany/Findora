@@ -33,6 +33,7 @@ namespace Findora
             builder.Services.AddScoped<IFavouriteService, FavouriteService>();
             builder.Services.AddScoped<ISuggestionService, SuggestionService>();
             builder.Services.AddScoped<IDashboardService, DashboardService>();
+            builder.Services.AddScoped<IImageStorageService, ImageStorageService>();
 
             var app = builder.Build();
 

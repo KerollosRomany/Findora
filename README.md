@@ -14,6 +14,10 @@
   <img alt="Status in progress" src="https://img.shields.io/badge/status-in%20progress-ee5a00" />
 </p>
 
+<p align="center">
+  <img alt="Findora home page" src="docs/home.png" width="900" />
+</p>
+
 ---
 
 ## About
@@ -27,19 +31,19 @@ Visitors can browse and filter places. Registered students can review places, sa
 <!--
 ## Screenshots
 
-Uncomment this section after adding the images to docs/screenshots/.
+Uncomment this section after adding the images to docs/.
 
-| Home | Explore |
+| Explore | Place details |
 |---|---|
-| ![Home](docs/screenshots/home.png) | ![Explore](docs/screenshots/explore.png) |
+| ![Explore](docs/explore.png) | ![Place details](docs/details.png) |
 
-| Place details | Suggest a place |
-|---|---|
-| ![Place details](docs/screenshots/details.png) | ![Suggest a place](docs/screenshots/suggest.png) |
+| Suggest a place |
+|---|
+| ![Suggest a place](docs/suggest.png) |
 
 | Admin dashboard |
 |---|
-| ![Admin dashboard](docs/screenshots/admin-dashboard.png) |
+| ![Admin dashboard](docs/admin-dashboard.png) |
 -->
 
 ## Features
@@ -113,7 +117,6 @@ Then open **https://localhost:7052**.
 
 Notes:
 
-- **Connection string:** `appsettings.Development.json` uses `Server=.;Database=FindoraDb;Trusted_Connection=True`. If your SQL Server instance has another name (for example `(localdb)\MSSQLLocalDB`), change the `DefaultConnection` value.
 - **Admin password:** you choose it. It needs at least 8 characters, with an uppercase letter, a lowercase letter and a digit. The app will not start without `Admin:Password`, because it creates the admin account on first run. Passwords are never stored in the repository.
 - **Seed data:** on startup the app creates the roles, the admin account, governorates and cities, amenities and a set of sample places with photos (`wwwroot/images/Seed`).
 - **Admin login:** use the email `KerollosRomany@findora.com` with the password you set in step 2.
